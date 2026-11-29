@@ -5,6 +5,7 @@
 set -euo pipefail
 PROJ=/project
 . "$PROJ/scripts/debpack.sh"
+PY_CONTENT_MTIME=1      # the date of every .py depends on its content: a stale .pyc is never used after an upgrade (see scripts/debpack.sh)
 
 PKG=ical-sync
 VERSION="${VERSION:-0.1}"
